@@ -1,0 +1,14 @@
+services:
+  postgres: {image: postgres:16, environment: {POSTGRES_USER: eventra, POSTGRES_PASSWORD: eventra, POSTGRES_DB: eventra}, volumes: [pgdata:/var/lib/postgresql/data, ./db/init:/docker-entrypoint-initdb.d], ports: ["5432:5432"], healthcheck: {test: ["CMD","pg_isready"], interval: 5s, retries: 10}}
+  redis: {image: redis:7, ports: ["6379:6379"]}
+  rabbitmq: {image: rabbitmq:3-management, ports: ["5672:5672","15672:15672"]}
+  api-gateway: {build: {context: ./services, dockerfile: api-gateway/Dockerfile}, ports: ["8080:8080"], env_file: [.env], depends_on: [auth, events, bookings]}
+  auth: {build: {context: ./services, dockerfile: auth/Dockerfile}, env_file: [.env]}
+  users: {build: {context: ./services, dockerfile: users/Dockerfile}, env_file: [.env]}
+  events: {build: {context: ./services, dockerfile: events/Dockerfile}, env_file: [.env]}
+  bookings: {build: {context: ./services, dockerfile: bookings/Dockerfile}, env_file: [.env]}
+  payments: {build: {context: ./services, dockerfile: payments/Dockerfile}, env_file: [.env]}
+  notifications: {build: {context: ./services, dockerfile: notifications/Dockerfile}, env_file: [.env]}
+  media: {build: {context: ./services, dockerfile: media/Dockerfile}, env_file: [.env]}
+  analytics: {build: {context: ./services, dockerfile: analytics/Dockerfile}, env_file: [.env]}
+volumes: {pgdata: {}}

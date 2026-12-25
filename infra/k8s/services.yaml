@@ -1,0 +1,90 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: auth, namespace: eventra}
+spec: {replicas: 2, selector: {matchLabels: {app: auth}}, template: {metadata: {labels: {app: auth}}, spec: {containers: [{name: auth, image: ghcr.io/your-org/eventra-auth:latest, ports: [{containerPort: 3001}], readinessProbe: {httpGet: {path: /ready, port: 3001}}, livenessProbe: {httpGet: {path: /health, port: 3001}}, resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: 500m, memory: 512Mi}}}]}}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: auth, namespace: eventra}
+spec: {selector: {app: auth}, ports: [{port: 3001, targetPort: 3001}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: users, namespace: eventra}
+spec: {replicas: 2, selector: {matchLabels: {app: users}}, template: {metadata: {labels: {app: users}}, spec: {containers: [{name: users, image: ghcr.io/your-org/eventra-users:latest, ports: [{containerPort: 3002}], readinessProbe: {httpGet: {path: /ready, port: 3002}}, livenessProbe: {httpGet: {path: /health, port: 3002}}, resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: 500m, memory: 512Mi}}}]}}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: users, namespace: eventra}
+spec: {selector: {app: users}, ports: [{port: 3002, targetPort: 3002}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: events, namespace: eventra}
+spec: {replicas: 2, selector: {matchLabels: {app: events}}, template: {metadata: {labels: {app: events}}, spec: {containers: [{name: events, image: ghcr.io/your-org/eventra-events:latest, ports: [{containerPort: 3003}], readinessProbe: {httpGet: {path: /ready, port: 3003}}, livenessProbe: {httpGet: {path: /health, port: 3003}}, resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: 500m, memory: 512Mi}}}]}}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: events, namespace: eventra}
+spec: {selector: {app: events}, ports: [{port: 3003, targetPort: 3003}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: bookings, namespace: eventra}
+spec: {replicas: 2, selector: {matchLabels: {app: bookings}}, template: {metadata: {labels: {app: bookings}}, spec: {containers: [{name: bookings, image: ghcr.io/your-org/eventra-bookings:latest, ports: [{containerPort: 3004}], readinessProbe: {httpGet: {path: /ready, port: 3004}}, livenessProbe: {httpGet: {path: /health, port: 3004}}, resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: 500m, memory: 512Mi}}}]}}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: bookings, namespace: eventra}
+spec: {selector: {app: bookings}, ports: [{port: 3004, targetPort: 3004}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: payments, namespace: eventra}
+spec: {replicas: 2, selector: {matchLabels: {app: payments}}, template: {metadata: {labels: {app: payments}}, spec: {containers: [{name: payments, image: ghcr.io/your-org/eventra-payments:latest, ports: [{containerPort: 3005}], readinessProbe: {httpGet: {path: /ready, port: 3005}}, livenessProbe: {httpGet: {path: /health, port: 3005}}, resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: 500m, memory: 512Mi}}}]}}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: payments, namespace: eventra}
+spec: {selector: {app: payments}, ports: [{port: 3005, targetPort: 3005}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: notifications, namespace: eventra}
+spec: {replicas: 2, selector: {matchLabels: {app: notifications}}, template: {metadata: {labels: {app: notifications}}, spec: {containers: [{name: notifications, image: ghcr.io/your-org/eventra-notifications:latest, ports: [{containerPort: 3006}], readinessProbe: {httpGet: {path: /ready, port: 3006}}, livenessProbe: {httpGet: {path: /health, port: 3006}}, resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: 500m, memory: 512Mi}}}]}}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: notifications, namespace: eventra}
+spec: {selector: {app: notifications}, ports: [{port: 3006, targetPort: 3006}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: media, namespace: eventra}
+spec: {replicas: 2, selector: {matchLabels: {app: media}}, template: {metadata: {labels: {app: media}}, spec: {containers: [{name: media, image: ghcr.io/your-org/eventra-media:latest, ports: [{containerPort: 3007}], readinessProbe: {httpGet: {path: /ready, port: 3007}}, livenessProbe: {httpGet: {path: /health, port: 3007}}, resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: 500m, memory: 512Mi}}}]}}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: media, namespace: eventra}
+spec: {selector: {app: media}, ports: [{port: 3007, targetPort: 3007}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: analytics, namespace: eventra}
+spec: {replicas: 2, selector: {matchLabels: {app: analytics}}, template: {metadata: {labels: {app: analytics}}, spec: {containers: [{name: analytics, image: ghcr.io/your-org/eventra-analytics:latest, ports: [{containerPort: 3008}], readinessProbe: {httpGet: {path: /ready, port: 3008}}, livenessProbe: {httpGet: {path: /health, port: 3008}}, resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: 500m, memory: 512Mi}}}]}}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: analytics, namespace: eventra}
+spec: {selector: {app: analytics}, ports: [{port: 3008, targetPort: 3008}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: api-gateway, namespace: eventra}
+spec: {replicas: 2, selector: {matchLabels: {app: api-gateway}}, template: {metadata: {labels: {app: api-gateway}}, spec: {containers: [{name: api-gateway, image: ghcr.io/your-org/eventra-api-gateway:latest, ports: [{containerPort: 8080}], readinessProbe: {httpGet: {path: /ready, port: 8080}}, livenessProbe: {httpGet: {path: /health, port: 8080}}, resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: 500m, memory: 512Mi}}}]}}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: api-gateway, namespace: eventra}
+spec: {selector: {app: api-gateway}, ports: [{port: 8080, targetPort: 8080}]}
+---

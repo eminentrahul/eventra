@@ -1,0 +1,1 @@
+export default function Admin(){return(<main style={{maxWidth:1100,margin:'0 auto',padding:24}}><h1>Admin Console</h1><p>KPIs, approval queue, users, events, orders, payments/refunds, disputes, CMS, audit logs. Route-guarded by role=admin.</p></main>)}

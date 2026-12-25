@@ -1,0 +1,4 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: {name: eventra, namespace: eventra, annotations: {cert-manager.io/cluster-issuer: letsencrypt}}
+spec: {ingressClassName: nginx, tls: [{hosts: [api.eventra.example.com], secretName: eventra-tls}], rules: [{host: api.eventra.example.com, http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: api-gateway, port: {number: 8080}}}}]}}]}

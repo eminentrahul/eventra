@@ -1,0 +1,2 @@
+# Security
+JWT access (15m) + rotating refresh (httpOnly cookie web / SecureStore mobile), bcrypt/argon2 passwords, RBAC enforced per-service, input validation, parameterized SQL, CORS allowlist, helmet headers, rate-limit + bot protection, webhook signature verification, secrets in AWS Secrets Manager/GCP Secret Manager (never in repo), TLS everywhere, PII encryption at rest, audit logs immutable, dependency + container scanning (Dependabot/Trivy), pen-test before launch, DPDP/GDPR privacy, consent, data export/erasure endpoints.

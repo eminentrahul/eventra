@@ -1,0 +1,1 @@
+export default function Organizer(){return(<main style={{maxWidth:1100,margin:'0 auto',padding:24}}><h1>Organizer Studio</h1><p>Create events, ticket tiers, coupons, attendees, QR check-in, payouts and analytics.</p></main>)}
