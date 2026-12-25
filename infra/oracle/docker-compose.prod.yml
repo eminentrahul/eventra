@@ -1,0 +1,39 @@
+# Production stack for a single VM (Oracle Cloud Always Free ARM).
+# Only Caddy (80/443) is public; gateway/services/db stay on the internal network.
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment: {DOMAIN: "${DOMAIN:-localhost}"}
+    volumes: [./Caddyfile:/etc/caddy/Caddyfile:ro, caddy_data:/data, caddy_config:/config]
+    depends_on: [api-gateway]
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment: {POSTGRES_USER: eventra, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set in .env}", POSTGRES_DB: eventra}
+    volumes: [pgdata:/var/lib/postgresql/data, ../../db/init:/docker-entrypoint-initdb.d:ro]
+    healthcheck: {test: ["CMD", "pg_isready", "-U", "eventra"], interval: 5s, retries: 10}
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redisdata:/data]
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    restart: unless-stopped
+    volumes: [rabbitmqdata:/var/lib/rabbitmq]
+  api-gateway:
+    build: {context: ../../services, dockerfile: api-gateway/Dockerfile}
+    restart: unless-stopped
+    env_file: [.env]
+    depends_on: [auth, events, bookings]
+  auth:         {build: {context: ../../services, dockerfile: auth/Dockerfile}, restart: unless-stopped, env_file: [.env], depends_on: [postgres]}
+  users:        {build: {context: ../../services, dockerfile: users/Dockerfile}, restart: unless-stopped, env_file: [.env]}
+  events:       {build: {context: ../../services, dockerfile: events/Dockerfile}, restart: unless-stopped, env_file: [.env], depends_on: [postgres, redis]}
+  bookings:     {build: {context: ../../services, dockerfile: bookings/Dockerfile}, restart: unless-stopped, env_file: [.env], depends_on: [postgres, redis, rabbitmq]}
+  payments:     {build: {context: ../../services, dockerfile: payments/Dockerfile}, restart: unless-stopped, env_file: [.env]}
+  notifications: {build: {context: ../../services, dockerfile: notifications/Dockerfile}, restart: unless-stopped, env_file: [.env], depends_on: [rabbitmq]}
+  media:        {build: {context: ../../services, dockerfile: media/Dockerfile}, restart: unless-stopped, env_file: [.env]}
+  analytics:    {build: {context: ../../services, dockerfile: analytics/Dockerfile}, restart: unless-stopped, env_file: [.env], depends_on: [postgres]}
+volumes: {pgdata: {}, redisdata: {}, rabbitmqdata: {}, caddy_data: {}, caddy_config: {}}
