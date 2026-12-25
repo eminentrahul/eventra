@@ -13,7 +13,7 @@ export function serve(name,port,routes){
       await m.handler(req,res,u,u.pathname.match(m.pattern).groups||{});
     }catch(e){console.error(name,e);json(res,500,{error:{code:'INTERNAL',message:'Internal error'}});}
   });
-  s.listen(port,()=>console.log(`${name} listening on ${port}`));
+  const listenPort=process.env.PORT||port; s.listen(listenPort,()=>console.log(`${name} listening on ${listenPort}`));
   for(const sig of ['SIGTERM','SIGINT']) process.on(sig,()=>s.close(()=>process.exit(0)));
   return s;
 }

@@ -1,5 +1,5 @@
 import http from 'node:http';
-const routes={'/api/v1/auth':'http://auth:3001','/api/v1/users':'http://users:3002','/api/v1/events':'http://events:3003','/api/v1/bookings':'http://bookings:3004','/api/v1/payments':'http://payments:3005','/api/v1/admin':'http://analytics:3008'};
+const routes={'/api/v1/auth':process.env.AUTH_URL||'http://auth:3001','/api/v1/users':process.env.USERS_URL||'http://users:3002','/api/v1/events':process.env.EVENTS_URL||'http://events:3003','/api/v1/bookings':process.env.BOOKINGS_URL||'http://bookings:3004','/api/v1/payments':process.env.PAYMENTS_URL||'http://payments:3005','/api/v1/admin':process.env.ANALYTICS_URL||'http://analytics:3008'};
 const hits=new Map();
 http.createServer((req,res)=>{
   const ip=req.socket.remoteAddress; const now=Date.now(); const arr=(hits.get(ip)||[]).filter(t=>now-t<60000); arr.push(now); hits.set(ip,arr);
@@ -11,4 +11,4 @@ http.createServer((req,res)=>{
   const proxy=http.request(target,{method:req.method,headers:req.headers},pr=>{res.writeHead(pr.statusCode,pr.headers);pr.pipe(res);});
   proxy.on('error',()=>{res.writeHead(502,{'Content-Type':'application/json'});res.end(JSON.stringify({error:{code:'UPSTREAM_UNAVAILABLE'}}));});
   req.pipe(proxy);
-}).listen(8080,()=>console.log('api-gateway on 8080'));
+}).listen(process.env.PORT||8080,()=>console.log('api-gateway listening'));
