@@ -3,6 +3,16 @@
 Production-oriented monorepo: **Web (Next.js) + Android/iOS (Expo React Native) + Microservices (Node.js)**.
 Separate interfaces for **Attendees (User)**, **Organizers**, and **Admins** (RBAC).
 
+## Live demo
+
+- **Web app:** https://eventra-ten-ashy.vercel.app/ (admin: [/admin](https://eventra-ten-ashy.vercel.app/admin))
+- **API:** https://eventra-api-z81q.onrender.com/health · [events](https://eventra-api-z81q.onrender.com/api/v1/events)
+
+Deployed free: web on Vercel, all 9 microservices packed into a single
+Render container (`infra/render/`). The free API instance sleeps after
+inactivity, so the first request can take ~50 seconds to wake; services
+currently use in-memory data, so events reset on restart.
+
 ## Quick start (local)
 ```bash
 cp .env.example .env
